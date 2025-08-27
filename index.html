@@ -1,0 +1,1062 @@
+<!-- CSS PERSONALIZADO PARA WORDPRESS -->
+<style>
+:root {
+    --tierra-oscuro: #3D2914;
+    --tierra-medio: #8B4513;
+    --tierra-claro: #D2691E;
+    --arena: #F4A460;
+    --arcilla: #CD853F;
+    --roca: #696969;
+    --cuarzo: #F5F5DC;
+    --oro: #DAA520;
+    --verde-mineral: #556B2F;
+    --azul-mineral: #4682B4;
+}
+
+.geomineral-dashboard {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, var(--cuarzo) 0%, var(--arena) 20%, #fff 100%);
+    padding: 2rem 0;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.geo-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--tierra-oscuro) 0%, var(--tierra-medio) 100%);
+    color: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.geo-header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    font-weight: 700;
+}
+
+.geo-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.geo-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.geo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.geo-panel {
+    background: rgba(255,255,255,0.95);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    border: 3px solid var(--arcilla);
+    backdrop-filter: blur(10px);
+}
+
+.geo-panel h2 {
+    color: var(--tierra-oscuro);
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.geo-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.geo-input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.geo-input-group label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--tierra-medio);
+    font-size: 0.9rem;
+}
+
+.geo-input-group input {
+    padding: 0.75rem;
+    border: 2px solid var(--arcilla);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: rgba(255,255,255,0.9);
+    transition: all 0.3s ease;
+}
+
+.geo-input-group input:focus {
+    outline: none;
+    border-color: var(--tierra-medio);
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.2);
+}
+
+.geo-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.geo-btn {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.geo-btn-primary {
+    background: linear-gradient(135deg, var(--tierra-medio) 0%, var(--tierra-claro) 100%);
+    color: white;
+}
+
+.geo-btn-secondary {
+    background: linear-gradient(135deg, var(--verde-mineral) 0%, var(--azul-mineral) 100%);
+    color: white;
+}
+
+.geo-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.geo-resultado {
+    background: linear-gradient(135deg, var(--cuarzo) 0%, rgba(255,255,255,0.95) 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    border: 3px solid var(--oro);
+    min-height: 300px;
+}
+
+.mineral-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 1rem 0;
+    border-left: 6px solid var(--oro);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.mineral-name {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--tierra-oscuro);
+    margin-bottom: 0.5rem;
+}
+
+.mineral-group {
+    color: var(--tierra-medio);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.composicion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.comp-item {
+    background: var(--cuarzo);
+    padding: 0.75rem;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid var(--arcilla);
+}
+
+.ejemplos-section {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: rgba(245, 245, 220, 0.3);
+    border-radius: 10px;
+    border: 1px dashed var(--tierra-medio);
+}
+
+.ejemplos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.ejemplo-btn {
+    padding: 0.75rem;
+    background: var(--verde-mineral);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.ejemplo-btn:hover {
+    background: var(--azul-mineral);
+    transform: translateY(-2px);
+}
+
+.muestrario-section {
+    grid-column: 1 / -1;
+    margin-top: 2rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, var(--tierra-medio) 0%, var(--tierra-claro) 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.stat-number {
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.muestras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.muestra-item {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 2px solid var(--arcilla);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.muestra-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.muestra-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--cuarzo);
+}
+
+.delete-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+    background: #c82333;
+    transform: scale(1.1);
+}
+
+.placeholder-content {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--roca);
+}
+
+.placeholder-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--arcilla);
+}
+
+@media (max-width: 768px) {
+    .geo-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .geo-header h1 {
+        font-size: 2rem;
+    }
+    
+    .geo-form-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+    
+    .geo-buttons {
+        flex-direction: column;
+    }
+    
+    .geo-btn {
+        justify-content: center;
+    }
+}
+</style>
+
+<!-- HTML PRINCIPAL -->
+<div class="geomineral-dashboard">
+    <div class="geo-container">
+        <!-- Header -->
+        <div class="geo-header">
+            <h1><i class="fas fa-gem"></i> GeoMineral Dashboard</h1>
+            <p>Sistema Profesional de Clasificación de Minerales - Análisis Geoquímico Avanzado</p>
+        </div>
+
+        <!-- Grid principal -->
+        <div class="geo-grid">
+            <!-- Panel de análisis -->
+            <div class="geo-panel">
+                <h2><i class="fas fa-flask"></i> Análisis Geoquímico</h2>
+                
+                <div class="geo-form-grid" id="geoFormGrid">
+                    <!-- Los inputs se generan dinámicamente -->
+                </div>
+
+                <div class="geo-buttons">
+                    <button class="geo-btn geo-btn-primary" onclick="geoClasificar()">
+                        <i class="fas fa-search"></i> Clasificar Mineral
+                    </button>
+                    <button class="geo-btn geo-btn-secondary" onclick="geoLimpiar()">
+                        <i class="fas fa-eraser"></i> Limpiar
+                    </button>
+                    <button class="geo-btn geo-btn-secondary" onclick="geoToggleEjemplos()">
+                        <i class="fas fa-book"></i> Ejemplos
+                    </button>
+                </div>
+
+                <div id="geoEjemplos" style="display: none;" class="ejemplos-section">
+                    <h3 style="color: var(--tierra-oscuro); margin-bottom: 1rem;">
+                        <i class="fas fa-vials"></i> Cargar Ejemplos Predefinidos:
+                    </h3>
+                    <div class="ejemplos-grid">
+                        <button class="ejemplo-btn" onclick="geoCargarEjemplo('anortoclasa')">
+                            Anortoclasa
+                        </button>
+                        <button class="ejemplo-btn" onclick="geoCargarEjemplo('olivino')">
+                            Olivino
+                        </button>
+                        <button class="ejemplo-btn" onclick="geoCargarEjemplo('biotita')">
+                            Biotita
+                        </button>
+                        <button class="ejemplo-btn" onclick="geoCargarEjemplo('calcita')">
+                            Calcita
+                        </button>
+                        <button class="ejemplo-btn" onclick="geoCargarEjemplo('cuarzo')">
+                            Cuarzo
+                        </button>
+                        <button class="ejemplo-btn" onclick="geoCargarEjemplo('granate')">
+                            Granate
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de resultados -->
+            <div class="geo-panel">
+                <h2><i class="fas fa-microscope"></i> Resultados del Análisis</h2>
+                <div class="geo-resultado" id="geoResultado">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3>Listo para analizar</h3>
+                        <p>Ingresa la composición química del mineral y presiona "Clasificar" para obtener los resultados del análisis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Muestrario -->
+        <div class="geo-panel muestrario-section">
+            <h2><i class="fas fa-archive"></i> Muestrario Digital</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="geoTotalMuestras">0</div>
+                    <div class="stat-label">Muestras Analizadas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="geoGruposDiferentes">0</div>
+                    <div class="stat-label">Grupos Identificados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="geoUltimoMineral">-</div>
+                    <div class="stat-label">Último Análisis</div>
+                </div>
+            </div>
+
+            <div class="muestras-grid" id="geoMuestrario">
+                <div class="placeholder-content">
+                    <div class="placeholder-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <p>Las muestras analizadas aparecerán aquí</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT FUNCIONAL -->
+<script>
+// Clasificador de Minerales para WordPress
+class GeoClasificador {
+    constructor() {
+        this.pm = {
+            'SiO2': 60.084, 'TiO2': 79.899, 'Al2O3': 101.961, 'FeO': 71.846,
+            'Fe2O3': 159.692, 'MnO': 70.937, 'MgO': 40.304, 'CaO': 56.079,
+            'Na2O': 61.979, 'K2O': 94.196, 'P2O5': 141.945, 'SO3': 80.064,
+            'CO2': 44.010, 'S': 32.066, 'F': 18.998, 'Cl': 35.453, 'H2O': 18.015
+        };
+
+        this.cat = {
+            'SiO2': 1, 'TiO2': 1, 'Al2O3': 2, 'FeO': 1, 'Fe2O3': 2,
+            'MnO': 1, 'MgO': 1, 'CaO': 1, 'Na2O': 2, 'K2O': 2,
+            'P2O5': 2, 'SO3': 1, 'CO2': 1, 'S': 1, 'F': 1, 'Cl': 1, 'H2O': 2
+        };
+
+        this.ox = {
+            'SiO2': 2, 'TiO2': 2, 'Al2O3': 3, 'FeO': 1, 'Fe2O3': 3,
+            'MnO': 1, 'MgO': 1, 'CaO': 1, 'Na2O': 1, 'K2O': 1,
+            'P2O5': 5, 'SO3': 3, 'CO2': 2, 'S': 0, 'F': 0, 'Cl': 0, 'H2O': 1
+        };
+        
+        this.oxidosComunes = [
+            'SiO2', 'TiO2', 'Al2O3', 'Fe2O3', 'FeO', 'MnO', 'MgO', 
+            'CaO', 'Na2O', 'K2O', 'P2O5', 'SO3', 'CO2', 'S', 'F', 'Cl', 'H2O'
+        ];
+    }
+
+    calcProp(datos) {
+        const props = {};
+        for (const [oxido, pct] of Object.entries(datos)) {
+            if (this.pm[oxido] && pct > 0) {
+                const pmVal = pct / this.pm[oxido];
+                props[oxido] = {
+                    mol: pmVal,
+                    cat: pmVal * this.cat[oxido],
+                    o: pmVal * this.ox[oxido]
+                };
+            }
+        }
+        return props;
+    }
+
+    recalc8o(props, base = 8) {
+        const totO = Object.values(props).reduce((sum, p) => sum + p.o, 0);
+        if (totO === 0) return {};
+
+        const factor = base / totO;
+        const nuevas = {};
+        for (const [ox, datos] of Object.entries(props)) {
+            nuevas[ox] = {
+                cat_8o: datos.cat * factor,
+                o_8o: datos.o * factor
+            };
+        }
+        return nuevas;
+    }
+
+    esFeldespato(recalc) {
+        const k = recalc.K2O?.cat_8o || 0;
+        const na = recalc.Na2O?.cat_8o || 0;
+        const ca = recalc.CaO?.cat_8o || 0;
+        const si = recalc.SiO2?.cat_8o || 0;
+        const al = recalc.Al2O3?.cat_8o || 0;
+
+        const totAlc = k + na + ca;
+        if (totAlc < 0.5 || si + al < 3.5) return null;
+
+        const orP = totAlc > 0 ? (k / totAlc) * 100 : 0;
+        const abP = totAlc > 0 ? (na / totAlc) * 100 : 0;
+        const anP = totAlc > 0 ? (ca / totAlc) * 100 : 0;
+
+        let nombre;
+        if (anP > 90) nombre = "Anortita";
+        else if (anP > 70) nombre = "Bytownita";
+        else if (anP > 50) nombre = "Labradorita";
+        else if (anP > 30) nombre = "Andesina";
+        else if (anP > 10) nombre = "Oligoclasa";
+        else if (abP > 50 && orP > 10) nombre = "Anortoclasa";
+        else if (abP > 90) nombre = "Albita";
+        else if (orP > 90) nombre = "Ortoclasa";
+        else nombre = "Feldespato alcalino";
+
+        return {
+            mineral: nombre,
+            grupo: 'Feldespato',
+            tipo: 'Tectosilicato',
+            or: Math.round(orP * 10) / 10,
+            ab: Math.round(abP * 10) / 10,
+            an: Math.round(anP * 10) / 10,
+            formula: `(K${k.toFixed(2)},Na${na.toFixed(2)},Ca${ca.toFixed(2)})(Si,Al)4O8`
+        };
+    }
+
+    esCuarzo(recalc) {
+        const si = recalc.SiO2?.cat_8o || 0;
+        const al = recalc.Al2O3?.cat_8o || 0;
+        const otros = Object.entries(recalc)
+            .filter(([ox]) => !['SiO2', 'Al2O3'].includes(ox))
+            .reduce((sum, [, d]) => sum + (d.cat_8o || 0), 0);
+
+        if (si > 7.5 && al < 0.5 && otros < 0.5) {
+            return {
+                mineral: 'Cuarzo',
+                grupo: 'Cuarzo',
+                tipo: 'Tectosilicato',
+                pureza: Math.round((si / 8) * 100 * 10) / 10,
+                formula: 'SiO2'
+            };
+        }
+        return null;
+    }
+
+    esOlivino(recalc) {
+        const mg = recalc.MgO?.cat_8o || 0;
+        const fe = recalc.FeO?.cat_8o || 0;
+        const si = recalc.SiO2?.cat_8o || 0;
+
+        if (si >= 0.8 && si <= 1.2 && (mg + fe) > 1.5) {
+            const fo = (mg + fe) > 0 ? (mg / (mg + fe)) * 100 : 0;
+            
+            let nombre;
+            if (fo > 90) nombre = "Forsterita";
+            else if (fo > 70) nombre = "Crisolito";
+            else if (fo > 50) nombre = "Olivino";
+            else if (fo > 30) nombre = "Hialosiderita";
+            else if (fo > 10) nombre = "Hortonolita";
+            else nombre = "Fayalita";
+
+            return {
+                mineral: nombre,
+                grupo: 'Olivino',
+                tipo: 'Nesosilicato',
+                fo: Math.round(fo * 10) / 10,
+                fa: Math.round((100 - fo) * 10) / 10,
+                formula: `(Mg${mg.toFixed(2)},Fe${fe.toFixed(2)})2SiO4`
+            };
+        }
+        return null;
+    }
+
+    esGranate(recalc) {
+        const al = recalc.Al2O3?.cat_8o || 0;
+        const fe = recalc.FeO?.cat_8o || 0;
+        const mg = recalc.MgO?.cat_8o || 0;
+        const ca = recalc.CaO?.cat_8o || 0;
+        const mn = recalc.MnO?.cat_8o || 0;
+        const si = recalc.SiO2?.cat_8o || 0;
+
+        if (si >= 5.8 && si <= 6.2 && al > 3.8 && (mg + fe + ca + mn) > 5.5) {
+            let nombre;
+            if (mg > fe && mg > ca) nombre = "Piropo";
+            else if (fe > mg && fe > ca) nombre = "Almandino";
+            else if (ca > mg && ca > fe) nombre = "Grosularia";
+            else if (mn > 1) nombre = "Espesartina";
+            else nombre = "Granate";
+
+            return {
+                mineral: nombre,
+                grupo: 'Granate',
+                tipo: 'Nesosilicato',
+                formula: `(Mg,Fe,Ca,Mn)3Al2Si3O12`
+            };
+        }
+        return null;
+    }
+
+    esCarbonatoSimple(datos) {
+        const co2 = datos.CO2 || 0;
+        const ca = datos.CaO || 0;
+        const mg = datos.MgO || 0;
+        const fe = datos.FeO || 0;
+        const mn = datos.MnO || 0;
+
+        if (co2 > 20) {
+            let nombre;
+            if (ca > 45 && mg < 5) nombre = "Calcita";
+            else if (mg > 15 && ca > 25) nombre = "Dolomita";
+            else if (mg > 35) nombre = "Magnesita";
+            else if (fe > 35) nombre = "Siderita";
+            else if (mn > 35) nombre = "Rodocrosita";
+            else nombre = "Carbonato";
+
+            return {
+                mineral: nombre,
+                grupo: 'Carbonato',
+                tipo: 'Carbonato',
+                formula: nombre === 'Calcita' ? 'CaCO3' : 
+                        nombre === 'Dolomita' ? 'CaMg(CO3)2' : 'MCO3'
+            };
+        }
+        return null;
+    }
+
+    clasificar(datos) {
+        const props = this.calcProp(datos);
+        if (Object.keys(props).length === 0) {
+            return { grupo: 'Sin datos', mineral: 'Faltan datos' };
+        }
+
+        const recalc = this.recalc8o(props, 8);
+
+        const tests = [
+            () => this.esCuarzo(recalc),
+            () => this.esFeldespato(recalc),
+            () => this.esOlivino(recalc),
+            () => this.esGranate(recalc),
+            () => this.esCarbonatoSimple(datos)
+        ];
+
+        for (const test of tests) {
+            const resultado = test();
+            if (resultado) {
+                resultado.calcs = recalc;
+                return resultado;
+            }
+        }
+
+        return {
+            grupo: 'Desconocido',
+            mineral: 'No identificado',
+            tipo: 'Mineral no clasificado'
+        };
+    }
+}
+
+// Variables globales
+let geoClasificador = new GeoClasificador();
+let geoMuestras = [];
+
+// Ejemplos predefinidos
+const geoEjemplos = {
+    anortoclasa: {
+        'SiO2': 66.97, 'Al2O3': 18.75, 'K2O': 5.39, 'Na2O': 7.88, 'CaO': 0.36
+    },
+    olivino: {
+        'SiO2': 40.5, 'MgO': 49.2, 'FeO': 9.8
+    },
+    biotita: {
+        'SiO2': 45.2, 'Al2O3': 15.4, 'K2O': 9.8, 'MgO': 12.1, 'FeO': 14.2
+    },
+    calcita: {
+        'CaO': 56.0, 'CO2': 44.0
+    },
+    cuarzo: {
+        'SiO2': 100.0
+    },
+    granate: {
+        'SiO2': 36.8, 'Al2O3': 20.6, 'FeO': 28.4, 'MgO': 8.9, 'CaO': 4.2
+    }
+};
+
+// Funciones principales
+function geoInicializar() {
+    const formGrid = document.getElementById('geoFormGrid');
+    if (!formGrid) return;
+    
+    geoClasificador.oxidosComunes.forEach(oxido => {
+        const inputGroup = document.createElement('div');
+        inputGroup.className = 'geo-input-group';
+        
+        inputGroup.innerHTML = `
+            <label for="geo_${oxido}">${oxido}</label>
+            <input type="number" 
+                   id="geo_${oxido}" 
+                   name="${oxido}" 
+                   step="0.01" 
+                   min="0" 
+                   max="100" 
+                   placeholder="% peso">
+        `;
+        
+        formGrid.appendChild(inputGroup);
+    });
+
+    // Cargar muestras guardadas
+    geoCargarMuestras();
+    geoActualizarEstadisticas();
+}
+
+function geoClasificar() {
+    const datos = {};
+    let hayDatos = false;
+    
+    geoClasificador.oxidosComunes.forEach(oxido => {
+        const input = document.getElementById(`geo_${oxido}`);
+        if (input) {
+            const valor = parseFloat(input.value);
+            if (!isNaN(valor) && valor > 0) {
+                datos[oxido] = valor;
+                hayDatos = true;
+            }
+        }
+    });
+    
+    if (!hayDatos) {
+        alert('⚠️ Por favor, ingresa al menos un valor de composición química.');
+        return;
+    }
+    
+    const resultado = geoClasificador.clasificar(datos);
+    geoMostrarResultado(resultado, datos);
+    
+    // Guardar en muestrario si se identificó correctamente
+    if (resultado.grupo !== 'Sin datos' && resultado.grupo !== 'Desconocido') {
+        geoGuardarMuestra(resultado, datos);
+    }
+}
+
+function geoMostrarResultado(resultado, datos) {
+    const resultadoDiv = document.getElementById('geoResultado');
+    if (!resultadoDiv) return;
+    
+    let html = `
+        <div class="mineral-card">
+            <div class="mineral-name">
+                <i class="fas fa-gem" style="color: var(--oro); margin-right: 0.5rem;"></i>
+                ${resultado.mineral}
+            </div>
+            <div class="mineral-group">
+                <i class="fas fa-tag" style="margin-right: 0.5rem;"></i>
+                ${resultado.grupo} - ${resultado.tipo}
+            </div>
+    `;
+    
+    if (resultado.formula) {
+        html += `
+            <p style="margin: 1rem 0; padding: 0.75rem; background: var(--cuarzo); border-radius: 8px; font-family: 'Courier New', monospace;">
+                <strong>Fórmula química:</strong> ${resultado.formula}
+            </p>
+        `;
+    }
+    
+    if (resultado.or !== undefined) {
+        html += `
+            <h4 style="margin: 1.5rem 0 0.5rem 0; color: var(--tierra-medio);">
+                <i class="fas fa-chart-pie"></i> Composición de Feldespato:
+            </h4>
+            <div class="composicion-grid">
+                <div class="comp-item">Ortoclasa (Or)<br><strong>${resultado.or}%</strong></div>
+                <div class="comp-item">Albita (Ab)<br><strong>${resultado.ab}%</strong></div>
+                <div class="comp-item">Anortita (An)<br><strong>${resultado.an}%</strong></div>
+            </div>
+        `;
+    }
+    
+    if (resultado.fo !== undefined) {
+        html += `
+            <h4 style="margin: 1.5rem 0 0.5rem 0; color: var(--tierra-medio);">
+                <i class="fas fa-chart-pie"></i> Composición de Olivino:
+            </h4>
+            <div class="composicion-grid">
+                <div class="comp-item">Forsterita (Fo)<br><strong>${resultado.fo}%</strong></div>
+                <div class="comp-item">Fayalita (Fa)<br><strong>${resultado.fa}%</strong></div>
+            </div>
+        `;
+    }
+    
+    if (resultado.pureza !== undefined) {
+        html += `
+            <p style="margin: 1rem 0; padding: 0.75rem; background: linear-gradient(135deg, var(--cuarzo) 0%, #fff 100%); border-radius: 8px; border-left: 4px solid var(--oro);">
+                <strong><i class="fas fa-certificate"></i> Pureza SiO₂:</strong> ${resultado.pureza}%
+            </p>
+        `;
+    }
+    
+    // Mostrar composición química original
+    const compOriginal = Object.entries(datos)
+        .filter(([, valor]) => valor > 0)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 8)
+        .map(([oxido, valor]) => `<div class="comp-item">${oxido}<br><strong>${valor}%</strong></div>`)
+        .join('');
+    
+    if (compOriginal) {
+        html += `
+            <h4 style="margin: 1.5rem 0 0.5rem 0; color: var(--tierra-medio);">
+                <i class="fas fa-flask"></i> Composición Química Principal:
+            </h4>
+            <div class="composicion-grid">${compOriginal}</div>
+        `;
+    }
+    
+    html += '</div>';
+    resultadoDiv.innerHTML = html;
+}
+
+function geoGuardarMuestra(resultado, datos) {
+    const muestra = {
+        id: Date.now(),
+        fecha: new Date().toLocaleDateString('es-ES'),
+        hora: new Date().toLocaleTimeString('es-ES', {hour: '2-digit', minute: '2-digit'}),
+        mineral: resultado.mineral,
+        grupo: resultado.grupo,
+        tipo: resultado.tipo,
+        resultado: resultado,
+        datos: datos
+    };
+    
+    geoMuestras.unshift(muestra);
+    
+    // Limitar a 50 muestras máximo
+    if (geoMuestras.length > 50) {
+        geoMuestras = geoMuestras.slice(0, 50);
+    }
+    
+    geoGuardarMuestras();
+    geoActualizarMuestrario();
+    geoActualizarEstadisticas();
+}
+
+function geoActualizarMuestrario() {
+    const muestrario = document.getElementById('geoMuestrario');
+    if (!muestrario) return;
+    
+    if (geoMuestras.length === 0) {
+        muestrario.innerHTML = `
+            <div class="placeholder-content">
+                <div class="placeholder-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <p>Las muestras analizadas aparecerán aquí</p>
+            </div>
+        `;
+        return;
+    }
+    
+    const muestrasHtml = geoMuestras.map(muestra => `
+        <div class="muestra-item">
+            <div class="muestra-header">
+                <div>
+                    <h4 style="color: var(--tierra-oscuro); margin: 0; font-size: 1.1rem;">
+                        <i class="fas fa-gem" style="color: var(--oro);"></i>
+                        ${muestra.mineral}
+                    </h4>
+                    <small style="color: var(--roca);">
+                        <i class="fas fa-calendar"></i> ${muestra.fecha} - ${muestra.hora}
+                    </small>
+                </div>
+                <button class="delete-btn" onclick="geoEliminarMuestra(${muestra.id})" title="Eliminar muestra">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div style="margin-bottom: 1rem;">
+                <span style="background: var(--tierra-medio); color: white; padding: 0.25rem 0.5rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                    ${muestra.grupo}
+                </span>
+                <span style="background: var(--verde-mineral); color: white; padding: 0.25rem 0.5rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600; margin-left: 0.5rem;">
+                    ${muestra.tipo}
+                </span>
+            </div>
+
+            ${muestra.resultado.formula ? `
+                <p style="font-size: 0.9rem; color: var(--tierra-medio); margin: 0.5rem 0; font-family: 'Courier New', monospace; background: var(--cuarzo); padding: 0.5rem; border-radius: 6px;">
+                    <strong>Fórmula:</strong> ${muestra.resultado.formula}
+                </p>
+            ` : ''}
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); gap: 0.25rem; font-size: 0.75rem;">
+                ${Object.entries(muestra.datos)
+                    .filter(([, valor]) => valor > 0)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 6)
+                    .map(([oxido, valor]) => 
+                        `<div style="background: var(--cuarzo); padding: 0.25rem; border-radius: 4px; text-align: center;">
+                            <strong>${oxido}</strong><br>${valor}%
+                        </div>`
+                    ).join('')}
+            </div>
+            
+            <div style="margin-top: 1rem; text-align: right;">
+                <button onclick="geoCargarMuestraEnFormulario(${muestra.id})" 
+                        style="background: var(--azul-mineral); color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.8rem; cursor: pointer;">
+                    <i class="fas fa-upload"></i> Cargar en formulario
+                </button>
+            </div>
+        </div>
+    `).join('');
+    
+    muestrario.innerHTML = muestrasHtml;
+}
+
+function geoActualizarEstadisticas() {
+    const totalElement = document.getElementById('geoTotalMuestras');
+    const gruposElement = document.getElementById('geoGruposDiferentes');
+    const ultimoElement = document.getElementById('geoUltimoMineral');
+    
+    if (totalElement) totalElement.textContent = geoMuestras.length;
+    
+    if (gruposElement) {
+        const gruposUnicos = [...new Set(geoMuestras.map(m => m.grupo))];
+        gruposElement.textContent = gruposUnicos.length;
+    }
+    
+    if (ultimoElement) {
+        if (geoMuestras.length > 0) {
+            ultimoElement.textContent = geoMuestras[0].mineral;
+        } else {
+            ultimoElement.textContent = '-';
+        }
+    }
+}
+
+function geoLimpiar() {
+    geoClasificador.oxidosComunes.forEach(oxido => {
+        const input = document.getElementById(`geo_${oxido}`);
+        if (input) input.value = '';
+    });
+    
+    const resultado = document.getElementById('geoResultado');
+    if (resultado) {
+        resultado.innerHTML = `
+            <div class="placeholder-content">
+                <div class="placeholder-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h3>Listo para analizar</h3>
+                <p>Ingresa la composición química del mineral y presiona "Clasificar" para obtener los resultados del análisis.</p>
+            </div>
+        `;
+    }
+}
+
+function geoToggleEjemplos() {
+    const ejemplos = document.getElementById('geoEjemplos');
+    if (ejemplos) {
+        ejemplos.style.display = ejemplos.style.display === 'none' ? 'block' : 'none';
+    }
+}
+
+function geoCargarEjemplo(tipo) {
+    const ejemplo = geoEjemplos[tipo];
+    if (!ejemplo) return;
+    
+    // Limpiar formulario
+    geoLimpiar();
+    
+    // Cargar datos del ejemplo
+    Object.entries(ejemplo).forEach(([oxido, valor]) => {
+        const input = document.getElementById(`geo_${oxido}`);
+        if (input) {
+            input.value = valor;
+        }
+    });
+    
+    // Ocultar ejemplos
+    const ejemplosDiv = document.getElementById('geoEjemplos');
+    if (ejemplosDiv) ejemplosDiv.style.display = 'none';
+}
+
+function geoEliminarMuestra(id) {
+    if (confirm('¿Estás seguro de que deseas eliminar esta muestra del muestrario?')) {
+        geoMuestras = geoMuestras.filter(m => m.id !== id);
+        geoGuardarMuestras();
+        geoActualizarMuestrario();
+        geoActualizarEstadisticas();
+    }
+}
+
+function geoCargarMuestraEnFormulario(id) {
+    const muestra = geoMuestras.find(m => m.id === id);
+    if (!muestra) return;
+    
+    // Limpiar formulario
+    geoLimpiar();
+    
+    // Cargar datos de la muestra
+    Object.entries(muestra.datos).forEach(([oxido, valor]) => {
+        const input = document.getElementById(`geo_${oxido}`);
+        if (input) {
+            input.value = valor;
+        }
+    });
+    
+    alert(`Muestra "${muestra.mineral}" cargada en el formulario.`);
+}
+
+function geoGuardarMuestras() {
+    try {
+        localStorage.setItem('geo-muestras-minerales', JSON.stringify(geoMuestras));
+    } catch (e) {
+        console.warn('No se pudieron guardar las muestras en localStorage');
+    }
+}
+
+function geoCargarMuestras() {
+    try {
+        const muestrasGuardadas = localStorage.getItem('geo-muestras-minerales');
+        if (muestrasGuardadas) {
+            geoMuestras = JSON.parse(muestrasGuardadas);
+            geoActualizarMuestrario();
+        }
+    } catch (e) {
+        console.warn('No se pudieron cargar las muestras guardadas');
+        geoMuestras = [];
+    }
+}
+
+// Inicializar cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', function() {
+    geoInicializar();
+});
+
+// También inicializar si el DOM ya está cargado
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', geoInicializar);
+} else {
+    geoInicializar();
+}
+</script>
